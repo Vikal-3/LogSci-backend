@@ -77,7 +77,7 @@ userSchema.methods.generatedAccessToken= function (){
 }
 
 userSchema.methods.generatedRefreshToken= function (){
-  jwt.sign(
+  return jwt.sign(
     {
       _id:this._id,
     },
