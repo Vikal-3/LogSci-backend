@@ -1,15 +1,16 @@
-import mongoose from "mongoose";
+import mongoose, { model } from "mongoose";
 import { Schema } from "mongoose";
 
-const subscritionSchema = new Schema({
+const subscriptionSchema = new Schema({
   subscriber:{
-    type: Schema.Types.ObjectId, // one who is subcribing
-    ref: "User"
+    type: Schema.Types.ObjectId, // v who is subscribing 
+    ref:"User"
   },
   channel:{
-    type: Schema.Types.ObjectId, // one to whom 'subscriber' is subscribing
-    ref: "User"
+   type: Schema.Types.ObjectId, // v to whom "subscribe" is subscribing  
+   ref: "User" 
   }
+
 },{timestamps:true})
 
-export const Subscription = mongoose.model("Subscription" , subscritionSchema)
+export const Subscription= mongoose.model("Subscription", subscriptionSchema)
